@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>MistByteAI — practical local AI tooling</title>
+	<meta name="description" content="MistByteAI: practical local AI tooling for local LLM workflows. Search API V1 (WebSearcher), Time Injector, and more.">
+
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="MistByteAI — practical local AI tooling">
+	<meta property="og:description" content="Search API V1 (WebSearcher), Time Injector, and practical tools for local LLM workflows.">
+	<meta property="og:url" content="https://mistbyte-ai.github.io/">
+
+	<style>
+		:root{
+			--bg:#0b0e14;
+			--card:#0f1420;
+			--card2:#0c111c;
+			--text:#e6e9ef;
+			--muted:#9aa3b2;
+			--line:#1d2636;
+			--btn:#1a2333;
+			--btn2:#111a28;
+			--accent:#7aa2f7;
+			--good:#9ece6a;
+			--warn:#e0af68;
+			--mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+			--sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+		}
+
+		*{ box-sizing:border-box; }
+		html, body{ height:100%; }
+		body{
+			margin:0;
+			background: radial-gradient(1200px 600px at 20% 0%, #10182a 0%, var(--bg) 60%);
+			color:var(--text);
+			font-family:var(--sans);
+			line-height:1.45;
+		}
+
+		a{ color:var(--accent); text-decoration:none; }
+		a:hover{ text-decoration:underline; }
+
+		.wrap{
+			max-width: 980px;
+			margin: 0 auto;
+			padding: 28px 18px 60px;
+		}
+
+		.header{
+			display:flex;
+			gap:18px;
+			align-items:flex-start;
+			justify-content:space-between;
+			margin-bottom: 18px;
+		}
+
+		.brand h1{
+			margin:0;
+			font-size: 28px;
+			letter-spacing: 0.2px;
+		}
+
+		.brand p{
+			margin:8px 0 0;
+			color:var(--muted);
+			max-width: 720px;
+		}
+
+		.pills{
+			display:flex;
+			flex-wrap:wrap;
+			gap:8px;
+			justify-content:flex-end;
+			margin-top: 2px;
+		}
+
+		.pill{
+			font-size: 12px;
+			padding: 6px 10px;
+			border: 1px solid var(--line);
+			border-radius: 999px;
+			background: rgba(255,255,255,0.02);
+			color: var(--muted);
+			white-space:nowrap;
+		}
+
+		.grid{
+			display:grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 14px;
+		}
+
+		@media (max-width: 820px){
+			.header{ flex-direction:column; }
+			.pills{ justify-content:flex-start; }
+			.grid{ grid-template-columns: 1fr; }
+		}
+
+		.card{
+			background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+			border: 1px solid var(--line);
+			border-radius: 14px;
+			padding: 18px 18px;
+		}
+
+		.card h2{
+			margin:0 0 10px;
+			font-size: 18px;
+		}
+
+		.card p{
+			margin: 8px 0;
+			color: var(--muted);
+		}
+
+		.btns{
+			display:flex;
+			flex-wrap:wrap;
+			gap:10px;
+			margin-top: 12px;
+		}
+
+		.btn{
+			display:inline-flex;
+			align-items:center;
+			gap:8px;
+			padding: 10px 12px;
+			border-radius: 12px;
+			border: 1px solid var(--line);
+			background: var(--btn);
+			color: var(--text);
+			font-weight: 600;
+			font-size: 14px;
+			text-decoration:none;
+		}
+
+		.btn:hover{
+			background: #202c41;
+			text-decoration:none;
+		}
+
+		.btn.secondary{
+			background: var(--btn2);
+			color: var(--muted);
+		}
+
+		.btn.secondary:hover{
+			background: #151f31;
+			color: var(--text);
+		}
+
+		.kv{
+			font-family: var(--mono);
+			font-size: 13px;
+			padding: 12px 12px;
+			background: rgba(0,0,0,0.25);
+			border: 1px solid var(--line);
+			border-radius: 12px;
+			overflow-x:auto;
+			color: #d7dbe5;
+		}
+
+		.label{
+			font-size: 12px;
+			color: var(--muted);
+			margin: 12px 0 6px;
+		}
+
+		.list{
+			margin: 10px 0 0;
+			padding-left: 18px;
+			color: var(--muted);
+		}
+
+		.list li{ margin: 6px 0; }
+
+		.note{
+			margin-top: 10px;
+			font-size: 13px;
+			color: var(--muted);
+		}
+
+		.good{ color: var(--good); }
+		.warn{ color: var(--warn); }
+
+		.footer{
+			margin-top: 18px;
+			color: var(--muted);
+			font-size: 12px;
+			display:flex;
+			justify-content:space-between;
+			gap:12px;
+			flex-wrap:wrap;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="wrap">
+		<header class="header">
+			<div class="brand">
+				<h1>MistByteAI</h1>
+				<p>
+					Practical local AI tooling for local LLM workflows: Search API, RAG integrations, time-aware prompting,
+					and reproducible setups on real hardware constraints.
+				</p>
+			</div>
+
+			<div class="pills">
+				<div class="pill">Node.js</div>
+				<div class="pill">Linux</div>
+				<div class="pill">Text Generation WebUI</div>
+				<div class="pill">Search API</div>
+				<div class="pill">RAG</div>
+				<div class="pill">Time-aware prompts</div>
+			</div>
+		</header>
+
+		<section class="grid">
+			<div class="card">
+				<h2>Search API V1 / WebSearcher</h2>
+				<p>
+					Explicit web search integration for Text Generation WebUI. Built for deterministic, debuggable retrieval:
+					search → fetch → extract → cite.
+				</p>
+				<div class="btns">
+					<a class="btn" href="https://github.com/mistbyte-ai/websearch-mistbyte" target="_blank" rel="noopener noreferrer">GitHub repo</a>
+					<a class="btn secondary" href="https://github.com/mistbyte-ai/websearch-mistbyte#readme" target="_blank" rel="noopener noreferrer">README</a>
+				</div>
+			</div>
+
+			<div class="card">
+				<h2>Time Injector</h2>
+				<p>
+					A tiny plugin that injects CURRENT_DATE / CURRENT_TIME into prompts so smaller local models keep a sane timeline.
+					Designed to be machine-readable (no fluff, no “source”).
+				</p>
+				<div class="btns">
+					<a class="btn" href="https://github.com/mistbyte-ai/time-injector-mistbyte" target="_blank" rel="noopener noreferrer">GitHub repo</a>
+					<a class="btn secondary" href="https://github.com/mistbyte-ai/time-injector-mistbyte#readme" target="_blank" rel="noopener noreferrer">README</a>
+				</div>
+			</div>
+		</section>
+
+		<section class="card" style="margin-top:14px;">
+			<h2>What’s next (short roadmap)</h2>
+			<ul class="list">
+				<li><span class="good">V1 is stable</span> and intentionally feature-frozen (with extracted-text cache already included).</li>
+				<li><span class="warn">V2</span>: parallel page fetching (strict concurrency limits).</li>
+				<li><span class="warn">V2</span>: additional search backends (public + optional commercial APIs).</li>
+				<li><span class="warn">V2</span>: fetch engine auto mode (local → detect bot/JS walls → fallback to Jina).</li>
+				<li><span class="warn">V3</span>: optional headless browser extraction (Playwright/Chromium), disabled by default.</li>
+				<li><span class="warn">V3</span>: source trust + filtering heuristics (anti-content-farm, dedupe, allow/deny lists).</li>
+			</ul>
+			<div class="note">
+				I also share honest performance notes — e.g. Qwen 80B with 256k context on 6GB VRAM can do ~8–9 tok/s
+				once the context is warmed, but the first response after resuming a long chat can be slow due to prefill.
+			</div>
+		</section>
+    
+		<section class="card" style="margin-top:14px;" id="support">
+			<h2>Support</h2>
+			<p>
+				If you find these tools useful, support helps me keep building, testing, and maintaining this work.
+				Crypto is currently the simplest option.
+			</p>
+
+			<div class="label">Bitcoin (BTC)</div>
+			<div class="kv">bc1qvshupepuvwwtmgnzspfsqh3up72k8e3pme50te</div>
+
+			<div class="label">Solana (SOL / USDT / USDC)</div>
+			<div class="kv">4MMz9PvPrmRR88RvB59JhdQrzqnMkj73ByYd5DM3wxZa</div>
+
+			<div class="label">EVM (Ethereum / BNB / USDT / USDC)</div>
+			<div class="kv">0x50f859193a7f314df994b8be152661f0fa7064c8</div>
+
+			<div class="note">
+				Prefer stablecoins: <span class="good">USDT / USDC</span>. Any amount helps.
+				You can also support by starring the repos, testing, and reporting issues.
+			</div>
+		</section>
+
+		<div class="footer">
+			<div>GitHub org: <a href="https://github.com/mistbyte-ai" target="_blank" rel="noopener noreferrer">github.com/mistbyte-ai</a></div>
+			<div>Last updated: 2026-02-14</div>
+		</div>
+	</div>
+</body>
+</html>
